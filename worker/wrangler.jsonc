@@ -15,6 +15,15 @@
 	},
 	"upload_source_maps": true,
 	/**
+	 * Secrets
+	 * Secrets are a type of binding used to store sensitive information, like API keys.
+	 * Set their values with `npx wrangler secret put <NAME>` (production) or in `.dev.vars` (local dev).
+	 * https://developers.cloudflare.com/workers/wrangler/configuration/#secrets-configuration-property
+	 */
+	"secrets": {
+		"required": ["USPTO_API_KEY"],
+	},
+	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
 	 */

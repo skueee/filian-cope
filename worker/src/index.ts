@@ -15,6 +15,29 @@
  * Learn more at https://developers.cloudflare.com/workers/
  */
 
+// This does not map every field in the response, only the ones required
+type usptoCase = {
+	statuses: caseStatus[];
+};
+
+// This maps every field in a field in the prosecutionHistory
+type caseStatus = {
+	entryNumber: number;
+	entryCode: string;
+	entryType: string;
+	proceedingNum: number;
+	entryDate: string;
+	entryDesc: string;
+};
+
+// The TSDR API wraps the case in a "trademarks" array.
+// Only the fields we consume are declared; the response contains many more.
+type tsdrApiResponse = {
+	trademarks: {
+		prosecutionHistory?: caseStatus[];
+	}[];
+};
+
 export default {
 	async fetch(req) {
 		const url = new URL(req.url);
@@ -27,16 +50,23 @@ export default {
 
 	// The scheduled handler is invoked at the interval set in our wrangler.jsonc's
 	// [[triggers]] configuration.
-	async scheduled(event, env, ctx): Promise<void> {
-		// A Cron Trigger can make requests to other endpoints on the Internet,
-		// publish to a Queue, query a D1 Database, and much more.
-		//
-		// We'll keep it simple and make an API call to a Cloudflare API:
-		let resp = await fetch("https://api.cloudflare.com/client/v4/ips");
-		let wasSuccessful = resp.ok ? "success" : "fail";
+	async scheduled(event, env): Promise<void> {
+		const key = env.USPTO_API_KEY;
 
-		// You could store this result in KV, write to a D1 Database, or publish to a Queue.
-		// In this template, we'll just log the result:
-		console.log(`trigger fired at ${event.cron}: ${wasSuccessful}`);
+		const response = await fetch(
+			"https://tsdrapi.uspto.gov/ts/cd/casestatus/sn99557803/info.json",
+			{
+				headers: { "USPTO-API-KEY": key },
+			},
+		);
+
+		const data: any = (await response.json())
+
+
+		const content: usptoCase = {
+			statuses: data.trademarks[0]?.prosecutionHistory ?? [],
+		};
+
+		const latest = content.statuses[0];
 	},
 } satisfies ExportedHandler<Env>;
