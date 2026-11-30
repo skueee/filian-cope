@@ -8,16 +8,27 @@
 		"start": "wrangler dev --test-scheduled",
 		"cf-typegen": "wrangler types",
 		"format": "npx prettier . --write",
-		"lint": "npx eslint ./"
+		"lint": "npx eslint ./",
+		"email:dev": "email dev -d ./src/emails"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"@react-email/ui": "^6.11.17",
 		"@types/node": "^26.6.11",
+		"@types/react": "^19.3.3",
+		"@types/react-dom": "^19.3.0",
 		"eslint": "^10.16.0",
 		"jiti": "^2.7.0",
 		"prettier": "^3.10.1",
 		"typescript": "^5.5.2",
 		"typescript-eslint": "^8.74.0",
 		"wrangler": "^4.169.1"
+	},
+	"dependencies": {
+		"@react-email/components": "^1.0.12",
+		"@react-email/render": "^2.3.1",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"react-email": "6.11.17"
 	}
 }
