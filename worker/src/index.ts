@@ -68,5 +68,15 @@ export default {
 		};
 
 		const latest = content.statuses[0];
+
+		const latest_check_id = await env.DB.prepare(
+        "SELECT value FROM worker_data WHERE name = ?"
+		).bind("latest_check_id").first("value");
+
+		if (latest.entryCode > latest_check_id) {
+			await env.DB.prepare(
+				"UPDATE worker_data SET value = ? WHERE name = ?"
+			).bind(latest.entryCode, "latest_check_id").run();
+		}
 	},
 } satisfies ExportedHandler<Env>;
