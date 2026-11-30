@@ -1,3 +1,5 @@
+import { sendMail } from "./sendmail"
+
 /**
  * Welcome to Cloudflare Workers!
  *
@@ -16,7 +18,7 @@
  */
 
 // This does not map every field in the response, only the ones required
-type usptoCase = {
+export type usptoCase = {
 	statuses: caseStatus[];
 };
 
@@ -77,6 +79,8 @@ export default {
 			await env.DB.prepare(
 				"UPDATE worker_data SET value = ? WHERE name = ?"
 			).bind(latest.entryCode, "latest_check_id").run();
+
+			await sendMail(content)
 		}
 	},
 } satisfies ExportedHandler<Env>;
