@@ -1,4 +1,4 @@
-import { Configuration, SendApi, V1SendRequest } from "hostinger-mail-api-sdk";
+import { SendApi, V1SendRequest } from "hostinger-mail-api-sdk";
 import type { usptoCase } from "./index";
 import { renderUsptoUpdateEmail } from "./emails/uspto-update";
 import { renderSubscriptionConfirmationEmail } from "./emails/subscription-confirmation";

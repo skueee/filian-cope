@@ -1,16 +1,12 @@
 import {
 	Body,
-	Button,
 	Container,
 	Head,
-	Heading,
 	Html,
 	Preview,
-	Section,
 	Text,
 } from "@react-email/components";
 import { render } from "@react-email/render";
-import { Fragment } from "react";
 
 const fontStack =
 	"-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
