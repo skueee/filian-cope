@@ -1,0 +1,19 @@
+import { env } from "cloudflare:workers";
+import { sendUnsubscriptionEmail } from "../sendmail";
+
+export async function unsubscribe(id) {
+	const results = env.DB.batch([
+		env.DB.prepare("SELECT * FROM subscribers WHERE id = ?").bind(id),
+		env.DB.prepare("DELETE FROM subscribers WHERE id = ?").bind(id)
+	])
+
+	const record = results[0].results[0];
+
+	if (!record) {
+		return new Response("Subscriber did not exist", { status: 400 })
+	}
+
+	sendUnsubscriptionEmail(record.email)
+
+	return new Response("OK", { status: 200 })
+}
