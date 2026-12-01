@@ -1,6 +1,7 @@
 import { Configuration, SendApi, V1SendRequest } from "hostinger-mail-api-sdk";
 import type { usptoCase } from "./index";
 import { renderUsptoUpdateEmail } from "./emails/uspto-update";
+import { renderSubscriptionConfirmationEmail } from "./emails/subscription-confirmation";
 import { env } from "cloudflare:workers";
 
 const send: SendApi = null;
@@ -23,4 +24,20 @@ export async function sendTrademarkMail(data: usptoCase) {
 	} as V1SendRequest;
 
 	await send.sendEmail(env.hostinger_mailbox_id, request);
+}
+
+export async function sendConfirmationEmail(address: string, name: string) {
+	send ??= new SendApi({ accessToken: env.hostinger_api_key });
+
+	const email = renderSubscriptionConfirmationEmail(name)
+
+	const request = {
+		to: [address],
+		displayName: "Filian Cope",
+		subject: "Hey there, thanks for subscribing!",
+		html: email.html,
+		text: email.text,
+	} as V1SendRequest;
+
+	await send.sendEmail(env.hostinger_mailbox_id, request)
 }
