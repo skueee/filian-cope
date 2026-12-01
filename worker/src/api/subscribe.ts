@@ -15,3 +15,16 @@ export async function subscribe(email: string, name: string, message?: string) {
 
 	return new Response("OK", { status: 200 })
 }
+
+// For checking if the request is correctly formed
+type SubscribeBody = { name: string; email: string; message?: string };
+
+export function isSubscribeBody(body: unknown): body is SubscribeBody {
+	if (typeof body !== "object" || body === null) return false;
+	const b = body as Record<string, unknown>;
+
+	if (typeof b.name !== "string" || typeof b.email !== "string") return false;
+	if (b.message !== undefined && typeof b.message !== "string") return false;
+
+	return true
+}

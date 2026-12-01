@@ -1,4 +1,4 @@
-import { subscribe } from "./api/subscribe";
+import { isSubscribeBody, subscribe } from "./api/subscribe";
 import { sendTrademarkMail } from "./sendmail";
 
 /**
@@ -50,7 +50,19 @@ export default {
 
 		if (!token || token != env.VERCEL_LOGIN_TOKEN) {
 			return new Response("Unauthorized", { status: 401 })
-    }
+		}
+
+		if (path === "/subscribe" && request.method === "POST") {
+			const body = await req.json() as { name: string; email: string, message: string }
+
+			if (!isSubscribeBody(body)) {
+				return new Response("Body is not formed correctly", { status: 400 })
+			}
+
+			return await subscribe(body.email, body.name)
+		}
+
+		return new Response("Not found", { status: 404 })
 	},
 
 	// The scheduled handler is invoked at the interval set in our wrangler.jsonc's
