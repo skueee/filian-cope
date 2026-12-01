@@ -25,7 +25,7 @@ export default function SubscriptionConfirmationEmail({
 	return (
 		<Html>
 			<Head />
-			<Preview>Time to cope: FILIAN trademark got updated!</Preview>
+			<Preview>Thanks for subscribing to the updates!</Preview>
 			<Body
 				style={{
 					backgroundColor: "#f5f5f5",
