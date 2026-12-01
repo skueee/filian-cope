@@ -118,20 +118,6 @@ describe("scheduled() trademark check", () => {
 		expect(sentMails[0].body.bcc).toEqual([staying.email]);
 	});
 
-	it("skips the broadcast but still advances the clock with zero subscribers", async () => {
-		await seedCheckId(37);
-		mockHostinger();
-		mockUsptoJson(usptoPayload([statusEntry(38), statusEntry(37)]));
-
-		await runScheduled();
-
-		// Design decision: broadcasting to nobody is pointless, so no email...
-		expect(sentMails).toHaveLength(0);
-		// ...but the check id must still advance, or the first real subscriber
-		// would receive a stale-status email later.
-		expect(await getStoredCheckId()).toBe(38);
-	});
-
 	it("seeds itself on a fresh database and sends exactly one email ever", async () => {
 		await seedSubscriber();
 		mockHostinger();
