@@ -1,4 +1,5 @@
 import { isSubscribeBody, subscribe } from "./api/subscribe";
+import { isUnsubscribeBody, unsubscribe } from "./api/unsubscribe";
 import { sendTrademarkMail } from "./sendmail";
 
 // This does not map every field in the response, only the ones required
@@ -41,6 +42,18 @@ export default {
 			}
 
 			return await subscribe(body.email, body.name);
+		}
+
+		if (url.pathname === "/unsubscribe" && request.method === "POST") {
+			const body = (await req.json()) as {
+				id: string
+			};
+
+			if (!isUnsubscribeBody(body)) {
+				return new Response("Body is not formed correctly", { status: 400 });
+			}
+
+			return await unsubscribe(body.id)
 		}
 
 		return new Response("Not found", { status: 404 });

@@ -17,3 +17,15 @@ export async function unsubscribe(id) {
 
 	return new Response("OK", { status: 200 })
 }
+
+// For checking if the request is correctly formed
+type UnsubscribeBody = { id: string };
+
+export function isUnsubscribeBody(body: unknown): body is UnsubscribeBody {
+	if (typeof body !== "object" || body === null) return false;
+	const b = body as Record<string, unknown>;
+
+	if (typeof b.id !== "string") return false;
+
+	return true;
+}
