@@ -13,15 +13,15 @@
 	>
 		{#if !submitted}
 			<form
-			    method="POST"
+				method="POST"
 				class="space-y-6 text-lg"
 				use:enhance={() => {
-				    return async ({ result, update }) => {
+					return async ({ result, update }) => {
 						if (result.type === 'success') {
-						  submitted = true
+							submitted = true;
 						}
-						await update()
-					}
+						await update();
+					};
 				}}
 			>
 				<div>

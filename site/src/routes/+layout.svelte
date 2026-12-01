@@ -12,9 +12,18 @@
 
 {@render children()}
 <footer>
-    <div class="flex flex-row justify-center text-xl gap-5">
-        <a class="hover:underline" href="mailto:me@skue.dev" rel="noopener noreferrer" target="_blank">Contact</a>
-        •
-        <a class="hover:underline" href="https://github.com/skueee/filian-cope" rel="noopener noreferrer" target="_blank">Source</a>
-    </div>
+	<div class="flex flex-row justify-center gap-5 text-xl">
+		<a class="hover:underline" href="mailto:me@skue.dev" rel="noopener noreferrer" target="_blank">
+			Contact
+		</a>
+		•
+		<a
+			class="hover:underline"
+			href="https://github.com/skueee/filian-cope"
+			rel="noopener noreferrer"
+			target="_blank"
+		>
+			Source
+		</a>
+	</div>
 </footer>
