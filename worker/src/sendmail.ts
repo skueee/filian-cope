@@ -27,10 +27,10 @@ export async function sendTrademarkMail(data: usptoCase) {
 	await send.sendEmail(env.hostinger_mailbox_id, request);
 }
 
-export async function sendConfirmationEmail(address: string, name: string) {
+export async function sendConfirmationEmail(address: string, name: string, id: string) {
 	send ??= new SendApi(new Configuration({ accessToken: env.hostinger_api_key }));
 
-	const email = await renderSubscriptionConfirmationEmail(name);
+	const email = await renderSubscriptionConfirmationEmail(name, id);
 
 	const request = {
 		to: [address],

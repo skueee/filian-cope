@@ -3,10 +3,11 @@ import { nanoid } from "nanoid";
 import { sendConfirmationEmail } from "../sendmail";
 
 export async function subscribe(email: string, name: string, message?: string) {
+	const id = nanoid()
 	const { success } = await env.DB.prepare(
 		"INSERT INTO subscribers (name, email, message, id) VALUES (?, ?, ?, ?)",
 	)
-		.bind(name, email, message, nanoid())
+		.bind(name, email, message, id)
 		.run();
 
 	if (!success) {
@@ -15,7 +16,7 @@ export async function subscribe(email: string, name: string, message?: string) {
 		});
 	}
 
-	sendConfirmationEmail(email, name);
+	sendConfirmationEmail(email, name, id);
 
 	return new Response("OK", { status: 200 });
 }
