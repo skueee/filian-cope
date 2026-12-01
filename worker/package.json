@@ -2,26 +2,33 @@
 	"name": "filian-cope",
 	"version": "0.0.0",
 	"private": true,
+	"type": "module",
 	"scripts": {
 		"deploy": "wrangler deploy",
 		"dev": "wrangler dev --test-scheduled",
 		"start": "wrangler dev --test-scheduled",
 		"cf-typegen": "wrangler types",
+		"test": "vitest run",
+		"test:watch": "vitest",
 		"format": "npx prettier . --write",
 		"lint": "npx eslint ./",
 		"email:dev": "email dev -d ./src/emails"
 	},
 	"devDependencies": {
+		"@cloudflare/vitest-plugin": "^1.10.2",
 		"@eslint/js": "^10.0.1",
+		"@msw/cloudflare": "^0.2.0",
 		"@react-email/ui": "^6.11.17",
 		"@types/node": "^26.6.11",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
 		"eslint": "^10.16.0",
 		"jiti": "^2.7.0",
+		"msw": "^3.0.8",
 		"prettier": "^3.10.1",
 		"typescript": "^5.5.2",
 		"typescript-eslint": "^8.74.0",
+		"vitest": "^5.1.2",
 		"wrangler": "^4.169.1"
 	},
 	"dependencies": {
