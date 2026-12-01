@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import type { ActionData } from './$types';
 
-	let { form } = $props();
+	let { form }: { form: ActionData } = $props();
 </script>
 
 <main class="flex flex-col items-center py-10">

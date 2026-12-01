@@ -12,7 +12,18 @@
 		class="mx-auto my-8 flex w-full max-w-4xl flex-col gap-10 rounded-xl border-2 border-black p-8 sm:p-14"
 	>
 		{#if !submitted}
-			<form method="POST" use:enhance class="space-y-6 text-lg">
+			<form
+			    method="POST"
+				class="space-y-6 text-lg"
+				use:enhance={() => {
+				    return async ({ result, update }) => {
+						if (result.type === 'success') {
+						  submitted = true
+						}
+						await update()
+					}
+				}}
+			>
 				<div>
 					<label for="name" class="mb-3 block text-xl font-semibold">Name:</label>
 					<input
