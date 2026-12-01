@@ -53,7 +53,7 @@ export default function SubscriptionConfirmationEmail({
 }
 
 export async function renderSubscriptionConfirmationEmail(name: string) {
-	const component = <SubscriptionConfirmationEmail data={data} />;
+	const component = <SubscriptionConfirmationEmail name={name} />;
 	return {
 		html: await render(component),
 		text: await render(component, { plainText: true }),

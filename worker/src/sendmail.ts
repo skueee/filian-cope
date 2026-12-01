@@ -1,19 +1,19 @@
-import { SendApi, V1SendRequest } from "hostinger-mail-api-sdk";
+import { Configuration, SendApi, V1SendRequest } from "hostinger-mail-api-sdk";
 import type { usptoCase } from "./index";
 import { renderUsptoUpdateEmail } from "./emails/uspto-update";
 import { renderSubscriptionConfirmationEmail } from "./emails/subscription-confirmation";
 import { env } from "cloudflare:workers";
 import { renderUnsubscriptionConfirmationEmail } from "./emails/unsubscription-confirmation";
 
-let send: SendApi = null;
+let send: SendApi | undefined = undefined;
 
 export async function sendTrademarkMail(data: usptoCase) {
-	send ??= new SendApi({ accessToken: env.hostinger_api_key });
+	send ??= new SendApi(new Configuration({ accessToken: env.hostinger_api_key }));
 
-	const email = renderUsptoUpdateEmail(data);
-	const dest: string[] = (
+	const email = await renderUsptoUpdateEmail(data);
+	const dest = (
 		await env.DB.prepare("SELECT email FROM messages").all()
-	).results.map((row) => row.email);
+	).results.map((row) => row.email) as string[]
 
 	const request = {
 		to: ["me@skue.dev"],
@@ -28,9 +28,9 @@ export async function sendTrademarkMail(data: usptoCase) {
 }
 
 export async function sendConfirmationEmail(address: string, name: string) {
-	send ??= new SendApi({ accessToken: env.hostinger_api_key });
+	send ??= new SendApi(new Configuration({ accessToken: env.hostinger_api_key }));
 
-	const email = renderSubscriptionConfirmationEmail(name);
+	const email = await renderSubscriptionConfirmationEmail(name);
 
 	const request = {
 		to: [address],
@@ -44,9 +44,9 @@ export async function sendConfirmationEmail(address: string, name: string) {
 }
 
 export async function sendUnsubscriptionEmail(address: string) {
-	send ??= new SendApi({ accessToken: env.hostinger_api_key });
+	send ??= new SendApi(new Configuration({ accessToken: env.hostinger_api_key }));
 
-	const email = renderUnsubscriptionConfirmationEmail();
+	const email = await renderUnsubscriptionConfirmationEmail();
 
 	const request = {
 		to: [address],

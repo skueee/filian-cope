@@ -1,8 +1,8 @@
 import { env } from "cloudflare:workers";
 import { sendUnsubscriptionEmail } from "../sendmail";
 
-export async function unsubscribe(id) {
-	const results = env.DB.batch([
+export async function unsubscribe(id: string) {
+	const results = await env.DB.batch([
 		env.DB.prepare("SELECT * FROM subscribers WHERE id = ?").bind(id),
 		env.DB.prepare("DELETE FROM subscribers WHERE id = ?").bind(id),
 	]);

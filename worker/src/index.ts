@@ -30,7 +30,7 @@ export default {
 			return new Response("Unauthorized", { status: 401 });
 		}
 
-		if (url.pathname === "/subscribe" && request.method === "POST") {
+		if (url.pathname === "/subscribe" && req.method === "POST") {
 			const body = (await req.json()) as {
 				name: string;
 				email: string;
@@ -44,7 +44,7 @@ export default {
 			return await subscribe(body.email, body.name);
 		}
 
-		if (url.pathname === "/unsubscribe" && request.method === "POST") {
+		if (url.pathname === "/unsubscribe" && req.method === "POST") {
 			const body = (await req.json()) as {
 				id: string;
 			};
@@ -79,11 +79,13 @@ export default {
 
 		const latest = content.statuses[0];
 
-		const latest_check_id = await env.DB.prepare(
+		let latest_check_id: number | null = await env.DB.prepare(
 			"SELECT value FROM worker_data WHERE name = ?",
 		)
 			.bind("latest_check_id")
 			.first("value");
+
+		latest_check_id ??= 0
 
 		if (latest.entryNumber > latest_check_id) {
 			await sendTrademarkMail(content);
