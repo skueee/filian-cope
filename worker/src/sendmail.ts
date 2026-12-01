@@ -5,7 +5,7 @@ import { renderSubscriptionConfirmationEmail } from "./emails/subscription-confi
 import { env } from "cloudflare:workers";
 import { renderUnsubscriptionConfirmationEmail } from "./emails/unsubscription-confirmation";
 
-const send: SendApi = null;
+let send: SendApi = null;
 
 export async function sendTrademarkMail(data: usptoCase) {
 	send ??= new SendApi({ accessToken: env.hostinger_api_key });
