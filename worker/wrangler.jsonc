@@ -11,8 +11,8 @@
 		{
 			"binding": "DB",
 			"database_name": "filian-cope",
-			"database_id": "d4f655e8-5947-413a-be32-22c06c7b9ae4"
-		}
+			"database_id": "d4f655e8-5947-413a-be32-22c06c7b9ae4",
+		},
 	],
 	"observability": {
 		"enabled": true,

@@ -15,10 +15,17 @@ declare namespace Cloudflare {
 }
 interface Env extends __BaseEnv_Env {}
 type StringifyValues<EnvType extends Record<string, unknown>> = {
-	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
+	[Binding in keyof EnvType]: EnvType[Binding] extends string
+		? EnvType[Binding]
+		: string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "USPTO_API_KEY" | "hostinger_api_key" | "hostinger_mailbox_id">> {}
+	interface ProcessEnv extends StringifyValues<
+		Pick<
+			Cloudflare.Env,
+			"USPTO_API_KEY" | "hostinger_api_key" | "hostinger_mailbox_id"
+		>
+	> {}
 }
 declare module "*.txt" {
 	const value: string;

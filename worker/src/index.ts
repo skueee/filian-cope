@@ -1,4 +1,4 @@
-import { sendMail } from "./sendmail"
+import { sendMail } from "./sendmail";
 
 /**
  * Welcome to Cloudflare Workers!
@@ -62,8 +62,7 @@ export default {
 			},
 		);
 
-		const data: any = (await response.json())
-
+		const data: any = await response.json();
 
 		const content: usptoCase = {
 			statuses: data.trademarks[0]?.prosecutionHistory ?? [],
@@ -72,15 +71,17 @@ export default {
 		const latest = content.statuses[0];
 
 		const latest_check_id = await env.DB.prepare(
-        "SELECT value FROM worker_data WHERE name = ?"
-		).bind("latest_check_id").first("value");
+			"SELECT value FROM worker_data WHERE name = ?",
+		)
+			.bind("latest_check_id")
+			.first("value");
 
-		if (latest.entryCode > latest_check_id) {
-			await env.DB.prepare(
-				"UPDATE worker_data SET value = ? WHERE name = ?"
-			).bind(latest.entryCode, "latest_check_id").run();
+		if (latest.entryNumber > latest_check_id) {
+			await sendMail(content);
 
-			await sendMail(content)
+			await env.DB.prepare("UPDATE worker_data SET value = ? WHERE name = ?")
+				.bind(latest.entryNumber, "latest_check_id")
+				.run();
 		}
 	},
 } satisfies ExportedHandler<Env>;
