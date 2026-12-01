@@ -2,6 +2,15 @@ import { isSubscribeBody, subscribe } from "./api/subscribe";
 import { isUnsubscribeBody, unsubscribe } from "./api/unsubscribe";
 import { sendTrademarkMail } from "./sendmail";
 
+
+async function readJson(req: Request): Promise<unknown | null> {
+	try {
+		return await req.json();
+	} catch {
+		return null;
+	}
+}
+
 // This does not map every field in the response, only the ones required
 export type usptoCase = {
 	statuses: caseStatus[];
@@ -31,23 +40,23 @@ export default {
 		}
 
 		if (url.pathname === "/subscribe" && req.method === "POST") {
-			const body = (await req.json()) as {
-				name: string;
-				email: string;
-				message: string;
-			};
+			const body = await readJson(req);
+			if (body === null) {
+				return new Response("Body is not formed correctly", { status: 400 });
+			}
 
 			if (!isSubscribeBody(body)) {
 				return new Response("Body is not formed correctly", { status: 400 });
 			}
 
-			return await subscribe(body.email, body.name);
+			return await subscribe(body.email, body.name, body.message);
 		}
 
 		if (url.pathname === "/unsubscribe" && req.method === "POST") {
-			const body = (await req.json()) as {
-				id: string;
-			};
+			const body = await readJson(req);
+			if (body === null) {
+				return new Response("Body is not formed correctly", { status: 400 });
+			}
 
 			if (!isUnsubscribeBody(body)) {
 				return new Response("Body is not formed correctly", { status: 400 });
@@ -62,37 +71,55 @@ export default {
 	// The scheduled handler is invoked at the interval set in our wrangler.jsonc's
 	// [[triggers]] configuration.
 	async scheduled(event, env): Promise<void> {
-		const key = env.USPTO_API_KEY;
+		let content: usptoCase;
 
-		const response = await fetch(
-			"https://tsdrapi.uspto.gov/ts/cd/casestatus/sn99557803/info.json",
-			{
-				headers: { "USPTO-API-KEY": key },
-			},
-		);
+		try {
+			const response = await fetch(
+				"https://tsdrapi.uspto.gov/ts/cd/casestatus/sn99557803/info.json",
+				{
+					headers: { "USPTO-API-KEY": env.USPTO_API_KEY },
+				},
+			);
 
-		const data: any = await response.json(); // eslint-disable-line
+			if (!response.ok) {
+				console.error(`USPTO API returned ${response.status}, skipping this run`);
+				return;
+			}
 
-		const content: usptoCase = {
-			statuses: data.trademarks[0]?.prosecutionHistory ?? [],
-		};
+			const data: any = await response.json(); // eslint-disable-line
+
+			content = {
+				statuses: data?.trademarks?.[0]?.prosecutionHistory ?? [],
+			};
+		} catch (err) {
+			console.error("Failed to fetch the USPTO status:", err);
+			return;
+		}
 
 		const latest = content.statuses[0];
-
-		let latest_check_id: number | null = await env.DB.prepare(
-			"SELECT value FROM worker_data WHERE name = ?",
-		)
-			.bind("latest_check_id")
-			.first("value");
-
-		latest_check_id ??= 0
-
-		if (latest.entryNumber > latest_check_id) {
-			await sendTrademarkMail(content);
-
-			await env.DB.prepare("UPDATE worker_data SET value = ? WHERE name = ?")
-				.bind(latest.entryNumber, "latest_check_id")
-				.run();
+		if (!latest) {
+			console.error("USPTO response contained no prosecution history");
+			return;
 		}
+
+		const latest_check_id =
+			(await env.DB.prepare(
+				"SELECT value FROM worker_data WHERE name = ?",
+			)
+				.bind("latest_check_id")
+				.first<number>("value")) ?? 0;
+
+		if (latest.entryNumber <= latest_check_id) {
+			return;
+		}
+
+		await sendTrademarkMail(content);
+
+		await env.DB.prepare(
+			`INSERT INTO worker_data (name, value) VALUES ('latest_check_id', ?)
+			ON CONFLICT(name) DO UPDATE SET value = excluded.value`,
+		)
+			.bind(latest.entryNumber)
+			.run();
 	},
 } satisfies ExportedHandler<Env>;

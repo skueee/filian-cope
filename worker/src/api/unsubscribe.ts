@@ -7,13 +7,17 @@ export async function unsubscribe(id: string) {
 		env.DB.prepare("DELETE FROM subscribers WHERE id = ?").bind(id),
 	]);
 
-	const record = results[0].results[0];
+	const record = results[0].results[0] as { email: string } | undefined;
 
 	if (!record) {
 		return new Response("Subscriber did not exist", { status: 400 });
 	}
 
-	sendUnsubscriptionEmail(record.email);
+	try {
+		await sendUnsubscriptionEmail(record.email);
+	} catch (err) {
+		console.error("Unsubscription email failed:", err);
+	}
 
 	return new Response("OK", { status: 200 });
 }

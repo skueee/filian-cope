@@ -12,7 +12,7 @@ export async function sendTrademarkMail(data: usptoCase) {
 
 	const email = await renderUsptoUpdateEmail(data);
 	const dest = (
-		await env.DB.prepare("SELECT email FROM messages").all()
+		await env.DB.prepare("SELECT email FROM subscribers").all()
 	).results.map((row) => row.email) as string[]
 
 	const request = {

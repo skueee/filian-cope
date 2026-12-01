@@ -7,7 +7,7 @@ export async function subscribe(email: string, name: string, message?: string) {
 	const { success } = await env.DB.prepare(
 		"INSERT INTO subscribers (name, email, message, id) VALUES (?, ?, ?, ?)",
 	)
-		.bind(name, email, message, id)
+		.bind(name, email, message ?? null, id)
 		.run();
 
 	if (!success) {
@@ -16,7 +16,11 @@ export async function subscribe(email: string, name: string, message?: string) {
 		});
 	}
 
-	sendConfirmationEmail(email, name, id);
+	try {
+		await sendConfirmationEmail(email, name, id);
+	} catch (err) {
+		console.error("Confirmation email failed:", err);
+	}
 
 	return new Response("OK", { status: 200 });
 }
