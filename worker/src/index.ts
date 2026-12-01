@@ -18,6 +18,8 @@ type caseStatus = {
 
 export default {
 	async fetch(req, env) {
+		const url = new URL(req.url);
+
 		const authHeader = req.headers.get("Authorization") || "";
 		const token = authHeader.startsWith("Bearer ")
 			? authHeader.slice(7).trim()
@@ -27,7 +29,7 @@ export default {
 			return new Response("Unauthorized", { status: 401 });
 		}
 
-		if (path === "/subscribe" && request.method === "POST") {
+		if (url.pathname === "/subscribe" && request.method === "POST") {
 			const body = (await req.json()) as {
 				name: string;
 				email: string;
