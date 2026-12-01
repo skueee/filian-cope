@@ -41,7 +41,7 @@ export default function UnsubscriptionConfirmationEmail() {
 	);
 }
 
-export async function renderUnsubscriptionConfirmationEmail(name: string) {
+export async function renderUnsubscriptionConfirmationEmail() {
 	const component = <UnsubscriptionConfirmationEmail data={data} />;
 	return {
 		html: await render(component),
