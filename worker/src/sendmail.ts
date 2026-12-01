@@ -3,6 +3,7 @@ import type { usptoCase } from "./index";
 import { renderUsptoUpdateEmail } from "./emails/uspto-update";
 import { renderSubscriptionConfirmationEmail } from "./emails/subscription-confirmation";
 import { env } from "cloudflare:workers";
+import { renderUnsubscriptionConfirmationEmail } from "./emails/unsubscription-confirmation";
 
 const send: SendApi = null;
 
@@ -40,4 +41,20 @@ export async function sendConfirmationEmail(address: string, name: string) {
 	} as V1SendRequest;
 
 	await send.sendEmail(env.hostinger_mailbox_id, request);
+}
+
+export async function sendUnsubscriptionEmail(address: string) {
+	send ??= new SendApi({ accessToken: env.hostinger_api_key });
+
+	const email = renderUnsubscriptionConfirmationEmail()
+
+	const request = {
+		to: [address],
+		displayName: "Filian Cope",
+		subject: "You just unsubscribed!",
+		html: email.html,
+		text: email.text,
+	} as V1SendRequest;
+
+	await send.sendEmail(env.hostinger_mailbox_id, request)
 }
