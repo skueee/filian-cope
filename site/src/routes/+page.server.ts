@@ -1,5 +1,5 @@
 import type { Actions } from './$types';
-import { BACKEND_URL, BACKEND_API_KEY } from '$env/static/private';
+import { BACKEND_URL, BACKEND_API_KEY } from '$app/env/private';
 
 export const actions = {
 	default: async ({ request }) => {
