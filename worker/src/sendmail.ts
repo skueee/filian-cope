@@ -46,7 +46,7 @@ export async function sendConfirmationEmail(address: string, name: string) {
 export async function sendUnsubscriptionEmail(address: string) {
 	send ??= new SendApi({ accessToken: env.hostinger_api_key });
 
-	const email = renderUnsubscriptionConfirmationEmail()
+	const email = renderUnsubscriptionConfirmationEmail();
 
 	const request = {
 		to: [address],
@@ -56,5 +56,5 @@ export async function sendUnsubscriptionEmail(address: string) {
 		text: email.text,
 	} as V1SendRequest;
 
-	await send.sendEmail(env.hostinger_mailbox_id, request)
+	await send.sendEmail(env.hostinger_mailbox_id, request);
 }

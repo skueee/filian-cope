@@ -46,14 +46,14 @@ export default {
 
 		if (url.pathname === "/unsubscribe" && request.method === "POST") {
 			const body = (await req.json()) as {
-				id: string
+				id: string;
 			};
 
 			if (!isUnsubscribeBody(body)) {
 				return new Response("Body is not formed correctly", { status: 400 });
 			}
 
-			return await unsubscribe(body.id)
+			return await unsubscribe(body.id);
 		}
 
 		return new Response("Not found", { status: 404 });

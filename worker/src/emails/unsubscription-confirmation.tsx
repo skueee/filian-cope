@@ -28,12 +28,17 @@ export default function UnsubscriptionConfirmationEmail() {
 					<Text style={{ fontSize: 15 }}>
 						Heya!
 						<br />
-						You are now unsubscribed from this, and this is normally the last email I'll send to you (well, technically, it's my Worker that sends it for me).
+						You are now unsubscribed from this, and this is normally the last
+						email I'll send to you (well, technically, it's my Worker that sends
+						it for me).
 						<br />
-						If you every have an enquiry, a question, or if you still receive emails, just contact me back! I'll make sure to solve your problems.
+						If you every have an enquiry, a question, or if you still receive
+						emails, just contact me back! I'll make sure to solve your problems.
 						<br />
 						<br />
-						Goodbye,<br />skue
+						Goodbye,
+						<br />
+						skue
 					</Text>
 				</Container>
 			</Body>
