@@ -5,7 +5,7 @@ import { env } from "cloudflare:workers";
 
 const send: SendApi = null;
 
-export async function sendMail(data: usptoCase) {
+export async function sendTrademarkMail(data: usptoCase) {
 	send ??= new SendApi({ accessToken: env.hostinger_api_key });
 
 	const email = renderUsptoUpdateEmail(data);

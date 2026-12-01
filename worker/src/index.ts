@@ -1,4 +1,5 @@
-import { sendMail } from "./sendmail";
+import { subscribe } from "./api/subscribe";
+import { sendTrademarkMail } from "./sendmail";
 
 /**
  * Welcome to Cloudflare Workers!
@@ -79,7 +80,7 @@ export default {
 			.first("value");
 
 		if (latest.entryNumber > latest_check_id) {
-			await sendMail(content);
+			await sendTrademarkMail(content);
 
 			await env.DB.prepare("UPDATE worker_data SET value = ? WHERE name = ?")
 				.bind(latest.entryNumber, "latest_check_id")
