@@ -2,7 +2,16 @@
 
 hey, thanks for your interest in this project!
 
-These docs are still WIP, and the codebase is veeeery bad, so if anyone ever wants to contribute, please open an issue/email me before so I can improve everything.
+These docs do not cover a lot of things; this project was made very quickly for fun, and is the code quality is terrible.
+
+If you have any questions, do not hesitate to send me an email or open an issue.
+
+This is a monorepo with a sveltekit site and a cloudflare worker.
+
+If you make a PR, do not forget to lint, test if applicable and format. Check the package.json of each dir for the dev commands.
+
+I won't force you to write tests, because they are vibecoded and the code is probably shit. You can if you want, but it's your choice.
+I plan on rewriting them myself if there is a consequent number of users, but if any tests nerds want to contribute it would be more than welcome!
 
 ## AI Usage
 
@@ -20,4 +29,3 @@ These will most probably evolve soon
 Here are the parts where I used a lot of ai, and I will probably rewrite them myself if I get a little bit of time:
 
 - The test suite for the worker
-Nothing else yet!
