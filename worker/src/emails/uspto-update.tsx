@@ -142,7 +142,8 @@ export default function UsptoUpdateEmail({ data }: { data: usptoCase }) {
 					>
 						Hope you have a great day, don't cope too much tho!
 						<br />
-						If you ever need to unsubscribe, just send me an email! I'll look at it in the shortest delays.
+						If you ever need to unsubscribe, just send me an email! I'll look at
+						it in the shortest delays.
 					</Text>
 				</Container>
 			</Body>

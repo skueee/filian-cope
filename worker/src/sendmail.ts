@@ -8,12 +8,14 @@ import { renderUnsubscriptionConfirmationEmail } from "./emails/unsubscription-c
 let send: SendApi | undefined = undefined;
 
 export async function sendTrademarkMail(data: usptoCase) {
-	send ??= new SendApi(new Configuration({ accessToken: env.hostinger_api_key }));
+	send ??= new SendApi(
+		new Configuration({ accessToken: env.hostinger_api_key }),
+	);
 
 	const email = await renderUsptoUpdateEmail(data);
 	const dest = (
 		await env.DB.prepare("SELECT email FROM subscribers").all()
-	).results.map((row) => row.email) as string[]
+	).results.map((row) => row.email) as string[];
 
 	const request = {
 		to: ["me@skue.dev"],
@@ -27,8 +29,14 @@ export async function sendTrademarkMail(data: usptoCase) {
 	await send.sendEmail(env.hostinger_mailbox_id, request);
 }
 
-export async function sendConfirmationEmail(address: string, name: string, id: string) {
-	send ??= new SendApi(new Configuration({ accessToken: env.hostinger_api_key }));
+export async function sendConfirmationEmail(
+	address: string,
+	name: string,
+	id: string,
+) {
+	send ??= new SendApi(
+		new Configuration({ accessToken: env.hostinger_api_key }),
+	);
 
 	const email = await renderSubscriptionConfirmationEmail(name, id);
 
@@ -44,7 +52,9 @@ export async function sendConfirmationEmail(address: string, name: string, id: s
 }
 
 export async function sendUnsubscriptionEmail(address: string) {
-	send ??= new SendApi(new Configuration({ accessToken: env.hostinger_api_key }));
+	send ??= new SendApi(
+		new Configuration({ accessToken: env.hostinger_api_key }),
+	);
 
 	const email = await renderUnsubscriptionConfirmationEmail();
 
