@@ -6,7 +6,7 @@
 
 	let submitted = $state(false);
 	let loading = $state(false);
-	let form_error = $state<string | null>(null)
+	let form_error = $state<string | null>(null);
 </script>
 
 <main class="flex flex-col items-center py-10">
@@ -34,23 +34,23 @@
 				method="POST"
 				class="space-y-6 text-lg"
 				use:enhance={() => {
-				    loading = true
+					loading = true;
 					return async ({ result, update }) => {
-					    loading = false
+						loading = false;
 
-			            if (result.type === 'success') {
+						if (result.type === 'success') {
 							submitted = true;
-                            await update();
+							await update();
 						} else if (result.type === 'failure') {
-                            form_error = (result.data?.error as string) ?? 'Submission failed';
-                            await update();
-                        } else if (result.type === 'error') {
-                            form_error = result.error?.message ?? 'An unexpected error occurred';
-                        } else {
-                          await update();
-                        };
-					}}
-				}
+							form_error = (result.data?.error as string) ?? 'Submission failed';
+							await update();
+						} else if (result.type === 'error') {
+							form_error = result.error?.message ?? 'An unexpected error occurred';
+						} else {
+							await update();
+						}
+					};
+				}}
 			>
 				<div>
 					<label for="name" class="mb-3 block text-xl font-semibold">Name:</label>
