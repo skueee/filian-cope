@@ -13,6 +13,8 @@ export const actions = {
 			method: 'POST',
 			body: JSON.stringify({ name, email, message: message ?? '' }),
 			headers: { Authorization: 'Bearer ' + BACKEND_API_KEY }
-		});
+    });
+
+		return { status: response.status, text: response.statusText, ok: response.ok }
 	}
 } satisfies Actions;
