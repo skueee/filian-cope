@@ -23,7 +23,7 @@ SubscriptionConfirmationEmail.PreviewProps = {
 };
 
 export default function SubscriptionConfirmationEmail({
-	name,
+	name, // eslint-disable-line @typescript-eslint/no-unused-vars
 	id,
 }: {
 	name: string;
