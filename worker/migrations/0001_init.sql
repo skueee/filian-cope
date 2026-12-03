@@ -1,0 +1,13 @@
+-- Migration number: 0001 	 2026-12-03T21:49:43.603Z
+
+CREATE TABLE IF NOT EXISTS subscribers (
+	id TEXT PRIMARY KEY,
+	name VARCHAR(100) NOT NULL,
+	email VARCHAR(255) NOT NULL UNIQUE,
+	message TEXT
+);
+
+CREATE TABLE IF NOT EXISTS worker_data (
+	name TEXT PRIMARY KEY,
+	value TEXT
+);

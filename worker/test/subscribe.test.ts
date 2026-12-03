@@ -154,17 +154,19 @@ describe("POST /subscribe", () => {
 		expect(sentMails).toHaveLength(0);
 	});
 
-	it("currently allows subscribing the same email twice (no dedup design)", async () => {
+	it("rejects subscribing the same email twice (email is UNIQUE)", async () => {
 		mockHostinger();
 
 		const payload = { name: "Jane", email: "jane@example.com" };
 		const first = await postAuthed("/subscribe", payload);
-		const second = await postAuthed("/subscribe", payload);
 
 		expect(first.status).toBe(200);
-		expect(second.status).toBe(200);
-		expect(await listSubscribers()).toHaveLength(2);
-		expect(sentMails).toHaveLength(2);
+		await expect(postAuthed("/subscribe", payload)).rejects.toThrow(
+			/UNIQUE constraint failed: subscribers\.email/,
+		);
+
+		expect(await listSubscribers()).toHaveLength(1);
+		expect(sentMails).toHaveLength(1);
 	});
 
 	it("still responds 200 even if the confirmation provider is down", async () => {
