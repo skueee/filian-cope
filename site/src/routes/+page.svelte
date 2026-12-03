@@ -1,9 +1,65 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { TURNSTILE_SITE_KEY } from '$app/env/public';
 
 	let submitted = $state(false);
 	let loading = $state(false);
 	let form_error = $state<string | null>(null);
+
+	let widgetId: string | null = null;
+	let turnstilePromise: Promise<TurnstileApi> | null = null;
+
+	function loadTurnstile(): Promise<TurnstileApi> {
+		if (window.turnstile) return Promise.resolve(window.turnstile);
+
+		if (!turnstilePromise) {
+			turnstilePromise = new Promise<TurnstileApi>((resolve, reject) => {
+				const script = document.createElement('script');
+				script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+				script.async = true;
+				script.defer = true;
+				script.onload = () => {
+					if (window.turnstile) resolve(window.turnstile);
+					else reject(new Error('Turnstile failed to load'));
+				};
+				script.onerror = () => reject(new Error('Turnstile failed to load'));
+				document.head.appendChild(script);
+			}).catch((error) => {
+				turnstilePromise = null;
+				throw error;
+			});
+		}
+
+		return turnstilePromise;
+	}
+
+	function turnstile(node: HTMLElement) {
+		let destroyed = false;
+		let id: string | null = null;
+
+		loadTurnstile()
+			.then((api) => {
+				if (destroyed) return;
+				id = api.render(node, {
+					sitekey: TURNSTILE_SITE_KEY,
+					action: 'subscribe',
+					theme: 'auto'
+				});
+				widgetId = id;
+			})
+			.catch((error) => {
+				console.error(error);
+				form_error = 'The human verification widget could not be loaded. Please reload the page.';
+			});
+
+		return {
+			destroy() {
+				destroyed = true;
+				if (id && window.turnstile) window.turnstile.remove(id);
+				if (widgetId === id) widgetId = null;
+			}
+		};
+	}
 </script>
 
 <main class="flex flex-col items-center py-10">
@@ -85,6 +141,10 @@
 						rows="4"
 						placeholder="You want to leave me a message? Well here's your chance! I'll read it btw"
 					></textarea>
+				</div>
+
+				<div class="flex w-full justify-center">
+					<div use:turnstile></div>
 				</div>
 
 				<div class="flex w-full justify-center">
