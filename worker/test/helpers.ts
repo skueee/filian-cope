@@ -1,4 +1,5 @@
 import {
+	applyD1Migrations,
 	createExecutionContext,
 	createScheduledController,
 	waitOnExecutionContext,
@@ -33,26 +34,27 @@ export type SubscriberRow = {
 	message: string | null;
 };
 
+async function dropAllTables() {
+	const { results } = await env.DB.prepare(
+		`SELECT name
+		 FROM sqlite_master
+		 WHERE type = 'table'
+		   AND name NOT LIKE 'sqlite_%'`,
+	).all<{ name: string }>();
+
+	if (results.length === 0) return;
+
+	await env.DB.batch(
+		results.map(({ name }) =>
+			env.DB.prepare(`DROP TABLE IF EXISTS "${name.replaceAll('"', '""')}"`),
+		),
+	);
+}
+
 export async function applySchema() {
-	await env.DB.batch([
-		env.DB.prepare("DROP TABLE IF EXISTS subscribers"),
-		env.DB.prepare("DROP TABLE IF EXISTS worker_data"),
-		env.DB.prepare("DROP TABLE IF EXISTS messages"),
-		env.DB.prepare(
-			`CREATE TABLE subscribers (
-				id TEXT PRIMARY KEY,
-				name TEXT NOT NULL,
-				email TEXT NOT NULL,
-				message TEXT
-			)`,
-		),
-		env.DB.prepare(
-			`CREATE TABLE worker_data (
-				name TEXT PRIMARY KEY,
-				value
-			)`,
-		),
-	]);
+	// Start each test from the exact schema produced by worker/migrations.
+	await dropAllTables();
+	await applyD1Migrations(env.DB, env.TEST_MIGRATIONS);
 }
 
 export async function seedSubscriber(
@@ -91,8 +93,8 @@ export async function seedCheckId(value: number) {
 export async function getStoredCheckId(): Promise<number | null> {
 	const row = await env.DB.prepare(
 		"SELECT value FROM worker_data WHERE name = 'latest_check_id'",
-	).first<{ value: number }>();
-	return row?.value ?? null;
+	).first<{ value: string | number }>();
+	return row ? Number(row.value) : null;
 }
 
 // ---------------------------------------------------------------------------
