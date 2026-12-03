@@ -5,22 +5,50 @@
 	let { form }: { form: ActionData } = $props();
 
 	let submitted = $state(false);
+	let loading = $state(false);
+	let form_error = $state<string | null>(null);
 </script>
 
 <main class="flex flex-col items-center py-10">
 	<div
 		class="mx-auto my-8 flex w-full max-w-4xl flex-col gap-10 rounded-xl border-2 border-black p-8 sm:p-14"
 	>
-		{#if !submitted}
+		{#if loading}
+			<div>
+				<h2>Loading...</h2>
+				<p>I got no budget on animations, but I swear it is working very hard.</p>
+			</div>
+		{:else if form_error}
+			<div>
+				<h2>An error ocurred...</h2>
+				<p>{form_error}</p>
+				<p>Please report this error at me@skue.dev!</p>
+			</div>
+		{:else if submitted}
+			<div>
+				<h2>Submitted with success!</h2>
+				<p>You are going to get a confirmation email in a couple of minutes</p>
+			</div>
+		{:else}
 			<form
 				method="POST"
 				class="space-y-6 text-lg"
 				use:enhance={() => {
+					loading = true;
 					return async ({ result, update }) => {
+						loading = false;
+
 						if (result.type === 'success') {
 							submitted = true;
+							await update();
+						} else if (result.type === 'failure') {
+							form_error = (result.data?.error as string) ?? 'Submission failed';
+							await update();
+						} else if (result.type === 'error') {
+							form_error = result.error?.message ?? 'An unexpected error occurred';
+						} else {
+							await update();
 						}
-						await update();
 					};
 				}}
 			>
@@ -77,11 +105,6 @@
 				The only "newslester" I will opt-in people by default if I add it is one to notify of the
 				arrival of new "newslesters"
 			</p>
-		{:else}
-			<div>
-				<h2>Submitted with success!</h2>
-				<p>You are going to get a confirmation email in a couple of minutes</p>
-			</div>
 		{/if}
 	</div>
 </main>
