@@ -2,7 +2,6 @@ import { isSubscribeBody, subscribe } from "./api/subscribe";
 import { isUnsubscribeBody, unsubscribe } from "./api/unsubscribe";
 import { sendTrademarkMail } from "./sendmail";
 
-
 async function readJson(req: Request): Promise<unknown | null> {
 	try {
 		return await req.json();
@@ -82,7 +81,9 @@ export default {
 			);
 
 			if (!response.ok) {
-				console.error(`USPTO API returned ${response.status}, skipping this run`);
+				console.error(
+					`USPTO API returned ${response.status}, skipping this run`,
+				);
 				return;
 			}
 
@@ -103,9 +104,7 @@ export default {
 		}
 
 		const latest_check_id =
-			(await env.DB.prepare(
-				"SELECT value FROM worker_data WHERE name = ?",
-			)
+			(await env.DB.prepare("SELECT value FROM worker_data WHERE name = ?")
 				.bind("latest_check_id")
 				.first<number>("value")) ?? 0;
 

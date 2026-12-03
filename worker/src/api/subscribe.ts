@@ -3,7 +3,7 @@ import { nanoid } from "nanoid";
 import { sendConfirmationEmail } from "../sendmail";
 
 export async function subscribe(email: string, name: string, message?: string) {
-	const id = nanoid()
+	const id = nanoid();
 	const { success } = await env.DB.prepare(
 		"INSERT INTO subscribers (name, email, message, id) VALUES (?, ?, ?, ?)",
 	)

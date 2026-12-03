@@ -17,14 +17,17 @@ const mockData = {
 	id: "nevergonnagive",
 };
 
-SubscriptionConfirmationEmail.PreviewProps = { name: mockData.name, id: mockData.id };
+SubscriptionConfirmationEmail.PreviewProps = {
+	name: mockData.name,
+	id: mockData.id,
+};
 
 export default function SubscriptionConfirmationEmail({
-	name,
+	name, // eslint-disable-line @typescript-eslint/no-unused-vars
 	id,
 }: {
-		name: string;
-		id: string;
+	name: string;
+	id: string;
 }) {
 	return (
 		<Html>
@@ -50,14 +53,19 @@ export default function SubscriptionConfirmationEmail({
 						<br />
 						If you ever need to unsuscribe, just click on there:
 					</Text>
-					<Button href={`https://cope.skue.dev/unsubscribe/${id}`}>Unsubscribe</Button>
+					<Button href={`https://cope.skue.dev/unsubscribe/${id}`}>
+						Unsubscribe
+					</Button>
 				</Container>
 			</Body>
 		</Html>
 	);
 }
 
-export async function renderSubscriptionConfirmationEmail(name: string, id: string) {
+export async function renderSubscriptionConfirmationEmail(
+	name: string,
+	id: string,
+) {
 	const component = <SubscriptionConfirmationEmail name={name} id={id} />;
 	return {
 		html: await render(component),

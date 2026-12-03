@@ -12,7 +12,7 @@
 		"test:ui": "vitest --ui",
 		"test:watch": "vitest",
 		"format": "npx prettier . --write",
-		"lint": "npx eslint ./",
+		"lint": "error=0; npx prettier --check . || error=1; npx eslint ./ || error=1; exit $error",
 		"email:dev": "email dev -d ./src/emails"
 	},
 	"devDependencies": {

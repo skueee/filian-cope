@@ -1,6 +1,6 @@
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
-import { defineConfig } from "eslint/config";
+import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
 	{
@@ -10,4 +10,5 @@ export default defineConfig([
 	},
 	{ files: ["**/*.js"], languageOptions: { sourceType: "script" } },
 	tseslint.configs.recommended,
+	globalIgnores(["test/*"]),
 ]);
