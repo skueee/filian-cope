@@ -7,6 +7,7 @@ import {
 	Text,
 } from "@react-email/components";
 import { render } from "@react-email/render";
+import { randomFromArray, salutations } from "../lib/random";
 
 const fontStack =
 	"-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
@@ -26,7 +27,7 @@ export default function UnsubscriptionConfirmationEmail() {
 			>
 				<Container>
 					<Text style={{ fontSize: 15 }}>
-						Heya!
+						{randomFromArray(salutations)},
 						<br />
 						You are now unsubscribed from this, and this is normally the last
 						email I'll send to you (well, technically, it's my Worker that sends
