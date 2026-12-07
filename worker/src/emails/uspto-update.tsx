@@ -141,7 +141,12 @@ export default function UsptoUpdateEmail({ data }: { data: usptoCase }) {
 					<Text
 						style={{ fontSize: 15, lineHeight: "22px", textAlign: "center" }}
 					>
-						{randomFromArray(["Have a great day!", "Bye!", "Have a nice day!", "In hope that your day is filled with hapiness."])}
+						{randomFromArray([
+							"Have a great day!",
+							"Bye!",
+							"Have a nice day!",
+							"In hope that your day is filled with hapiness.",
+						])}
 						<br />
 						If you ever need to unsubscribe, just send me an email! I'll look at
 						it in the shortest delays.
