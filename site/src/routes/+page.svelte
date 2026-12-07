@@ -2,13 +2,28 @@
 	import { enhance } from '$app/forms';
 	import { TURNSTILE_SITE_KEY } from '$app/env/public';
 
-	const submitted_sentences = ["Submitted with success!", "Turned out nicely!", "Finished correctly!"]
+	const submitted_sentences = [
+		'Submitted with success!',
+		'Turned out nicely!',
+		'Finished correctly!'
+	];
 
-	const name_placeholder_sentences = ["Jane Doe", "John Doe", "Filian Filian", "Filipino Boy", "Jean Dupont"]
-	const email_placeholder_sentences = ["john.doe@filianislost.com", "mick.rosoft@slop.com", "powerhouse@vercel.com", "filian@filian.filian"]
+	const name_placeholder_sentences = [
+		'Jane Doe',
+		'John Doe',
+		'Filian Filian',
+		'Filipino Boy',
+		'Jean Dupont'
+	];
+	const email_placeholder_sentences = [
+		'john.doe@filianislost.com',
+		'mick.rosoft@slop.com',
+		'powerhouse@vercel.com',
+		'filian@filian.filian'
+	];
 
 	function getRandomFromArray(content: any[]) {
-	  any[Math.floor(Math.random() * any.length)]
+		any[Math.floor(Math.random() * any.length)];
 	}
 
 	let submitted = $state(false);
