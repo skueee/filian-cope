@@ -12,6 +12,7 @@ import {
 } from "@react-email/components";
 import { render } from "@react-email/render";
 import { Fragment } from "react";
+import { randomFromArray, salutations } from "../lib/random";
 
 const fontStack =
 	"-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
@@ -54,7 +55,7 @@ export default function UsptoUpdateEmail({ data }: { data: usptoCase }) {
 			>
 				<Container style={{ padding: "24px 16px" }}>
 					<Text style={{ fontSize: 15, lineHeight: "22px" }}>
-						Hey there!
+						{randomFromArray(salutations)},
 						<br />
 						This was just to inform you that the FILIAN trademark got updated :)
 					</Text>
@@ -140,7 +141,7 @@ export default function UsptoUpdateEmail({ data }: { data: usptoCase }) {
 					<Text
 						style={{ fontSize: 15, lineHeight: "22px", textAlign: "center" }}
 					>
-						Hope you have a great day, don't cope too much tho!
+						{randomFromArray(["Have a great day!", "Bye!", "Have a nice day!", "In hope that your day is filled with hapiness."])}
 						<br />
 						If you ever need to unsubscribe, just send me an email! I'll look at
 						it in the shortest delays.

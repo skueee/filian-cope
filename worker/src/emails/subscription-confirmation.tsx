@@ -8,6 +8,7 @@ import {
 	Button,
 } from "@react-email/components";
 import { render } from "@react-email/render";
+import { randomFromArray, salutations } from "../lib/random";
 
 const fontStack =
 	"-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
@@ -43,7 +44,7 @@ export default function SubscriptionConfirmationEmail({
 			>
 				<Container>
 					<Text style={{ fontSize: 15 }}>
-						Heya!
+						{randomFromArray(salutations)},
 						<br />
 						Thanks for subscribing to get updates on Filian's trademark.
 						<br />
