@@ -22,8 +22,8 @@
 		'filian@filian.filian'
 	];
 
-	function getRandomFromArray(content: any[]) {
-		any[Math.floor(Math.random() * any.length)];
+	function getRandomFromArray<T>(content: T[]): T {
+		return content[Math.floor(Math.random() * content.length)];
 	}
 
 	let submitted = $state(false);
