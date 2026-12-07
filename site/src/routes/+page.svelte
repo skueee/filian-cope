@@ -2,6 +2,15 @@
 	import { enhance } from '$app/forms';
 	import { TURNSTILE_SITE_KEY } from '$app/env/public';
 
+	const submitted_sentences = ["Submitted with success!", "Turned out nicely!", "Finished correctly!"]
+
+	const name_placeholder_sentences = ["Jane Doe", "John Doe", "Filian Filian", "Filipino Boy", "Jean Dupont"]
+	const email_placeholder_sentences = ["john.doe@filianislost.com", "mick.rosoft@slop.com", "powerhouse@vercel.com", "filian@filian.filian"]
+
+	function getRandomFromArray(content: any[]) {
+	  any[Math.floor(Math.random() * any.length)]
+	}
+
 	let submitted = $state(false);
 	let loading = $state(false);
 	let form_error = $state<string | null>(null);
@@ -79,7 +88,7 @@
 			</div>
 		{:else if submitted}
 			<div>
-				<h2>Submitted with success!</h2>
+				<h2>{getRandomFromArray(submitted_sentences)}</h2>
 				<p>You are going to get a confirmation email in a couple of minutes</p>
 			</div>
 		{:else}
@@ -113,7 +122,7 @@
 						id="name"
 						name="name"
 						maxlength="100"
-						placeholder="don't you know ya name?"
+						placeholder={getRandomFromArray(name_placeholder_sentences)}
 						required={true}
 					/>
 				</div>
@@ -126,7 +135,7 @@
 						id="email"
 						name="email"
 						maxlength="255"
-						placeholder="jane.doe@filianislost.com"
+						placeholder={getRandomFromArray(email_placeholder_sentences)}
 						required={true}
 					/>
 				</div>
